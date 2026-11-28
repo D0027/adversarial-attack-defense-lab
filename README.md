@@ -16,7 +16,7 @@
 ### 👉 [**Try the live app**](https://adversarial-attack-defense-lab-027.streamlit.app/) 👈
 
 <a href="https://adversarial-attack-defense-lab-027.streamlit.app/">
-  <img src="assets/app_preview.png" alt="Adversarial Attack & Defense Lab – app preview" width="900">
+  <img src="assets/demo.png" alt="Adversarial Attack & Defense Lab – app preview" width="900">
 </a>
 
 </div>
