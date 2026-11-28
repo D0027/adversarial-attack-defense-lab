@@ -1,0 +1,5 @@
+attack crafted on → evaluated on,accuracy
+standard → standard (white-box),0.081
+standard → robust (transfer),0.879
+robust → robust (white-box),0.748
+robust → standard (transfer),0.774

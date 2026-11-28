@@ -1,0 +1,39 @@
+{
+  "classes": [
+    "buildings",
+    "forest",
+    "glacier",
+    "mountain",
+    "sea",
+    "street"
+  ],
+  "img_size": 96,
+  "arch": "resnet18 (weights=None) wrapped with Normalize inside",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "eps_train_255": 4,
+  "pgd_steps_train": 3,
+  "eps_grid_255": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "epochs": {
+    "standard": 25,
+    "robust": 15
+  },
+  "dataset": "puneet6060/intel-image-classification",
+  "seed": 42
+}

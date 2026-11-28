@@ -1,0 +1,52 @@
+{
+  "clean_test_acc": {
+    "standard": 0.8966666666666666,
+    "robust": 0.8643333333333333
+  },
+  "robustness_radius": {
+    "standard": {
+      "median_eps": 2.0,
+      "never_flipped_pct": 0.0,
+      "n": 439
+    },
+    "robust": {
+      "median_eps": 8.0,
+      "never_flipped_pct": 9.523809523809524,
+      "n": 420
+    }
+  },
+  "tradeoff": [
+    {
+      "model": "standard",
+      "clean acc": 0.8967,
+      "PGD-10 @ 2/255": 0.332,
+      "PGD-10 @ 4/255": 0.042,
+      "PGD-10 @ 8/255": 0.0003
+    },
+    {
+      "model": "robust",
+      "clean acc": 0.8643,
+      "PGD-10 @ 2/255": 0.7947,
+      "PGD-10 @ 4/255": 0.6917,
+      "PGD-10 @ 8/255": 0.4253
+    }
+  ],
+  "transfer": [
+    {
+      "attack crafted on \u2192 evaluated on": "standard \u2192 standard (white-box)",
+      "accuracy": 0.081
+    },
+    {
+      "attack crafted on \u2192 evaluated on": "standard \u2192 robust (transfer)",
+      "accuracy": 0.879
+    },
+    {
+      "attack crafted on \u2192 evaluated on": "robust \u2192 robust (white-box)",
+      "accuracy": 0.748
+    },
+    {
+      "attack crafted on \u2192 evaluated on": "robust \u2192 standard (transfer)",
+      "accuracy": 0.774
+    }
+  ]
+}
