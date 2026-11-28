@@ -89,3 +89,31 @@ def min_flip(model: nn.Module, x: torch.Tensor, y: int, grid=FLIP_GRID, steps: i
         if int(predict(model, xa).argmax()) != int(y):
             return float(g)
     return None
+
+
+# ── numpy-in / numpy-out helpers used by the Streamlit app ────────────────────
+def _t(arr: np.ndarray) -> torch.Tensor:
+    """(3,H,W) float array in [0,1] -> (1,3,H,W) tensor."""
+    return torch.from_numpy(np.ascontiguousarray(arr, dtype=np.float32)).unsqueeze(0)
+
+
+def predict_np(model: nn.Module, img01: np.ndarray) -> np.ndarray:
+    return predict(model, _t(img01))[0]
+
+
+def attack_np(model: nn.Module, img01: np.ndarray, y: int, kind: str, eps255: float, steps: int = 10) -> np.ndarray:
+    """eps in /255 units. Returns the adversarial image as (3,H,W) float32 in [0,1]."""
+    return attack(model, _t(img01), y, kind, eps255 / 255, steps)[0].numpy()
+
+
+def saliency_np(model: nn.Module, img01: np.ndarray, y: int) -> np.ndarray:
+    """Input-gradient saliency, (H,W) in [0,1]."""
+    model.eval()
+    x = _t(img01).requires_grad_(True)
+    g, = torch.autograd.grad(F.cross_entropy(model(x), torch.as_tensor([int(y)])), x)
+    s = g.abs().amax(1)[0]
+    return (s / (s.max() + 1e-8)).detach().numpy()
+
+
+def min_flip_np(model: nn.Module, img01: np.ndarray, y: int, grid=FLIP_GRID, steps: int = 10) -> float | None:
+    return min_flip(model, _t(img01), y, grid, steps)
